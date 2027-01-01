@@ -1,7 +1,7 @@
 // เพิ่มเพลง ตั้งราคา และใส่ช่องทางติดต่อที่ไฟล์นี้ไฟล์เดียว
 const SHOP = {
-  contactName: "",   // เช่น "LINE"
-  contactUrl: "",    // เช่น "https://line.me/ti/p/~xxxx"
+  contactName: "LINE ID: bakkika",
+  contactUrl: "https://line.me/ti/p/~bakkika",
 };
 // price: ใส่ตัวเลขบาท หรือ null ถ้ายังไม่ตั้งราคา
 // style, key, preview (ไฟล์เสียงตัวอย่าง) ไม่ใส่ก็ได้

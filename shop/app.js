@@ -89,7 +89,7 @@ function paint() {
   const items = cart.map((c) => SONGS.find((s) => s.id === c));
   $("items").innerHTML = items.map((s) => `<li><span>${s.title}</span><b>${cost(s)}</b><button class="rm" data-rm="${s.id}" aria-label="เอา ${s.title} ออก">เอาออก</button></li>`).join("") || "<li>ยังไม่มีเพลงในตะกร้า</li>";
   $("total").textContent = sumText(items); $("sum").hidden = !items.length;
-  $("cartMsg").textContent = SHOP.contactUrl ? "" : "ร้านยังไม่เปิดรับออเดอร์ ตอนนี้ลองใช้งานได้ก่อน";
+  $("cartMsg").textContent = SHOP.contactUrl ? "คัดลอกรายการก่อน แล้ววางส่งในแชตของร้าน" : "ร้านยังไม่เปิดรับออเดอร์ ตอนนี้ลองใช้งานได้ก่อน";
 }
 const save = () => { store.set("md-cart", cart); paint(); };
 $("list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const id = b.dataset.add; cart = cart.includes(id) ? cart.filter((x) => x !== id) : [...cart, id]; save(); });
@@ -105,9 +105,9 @@ $("cart").addEventListener("click", (e) => { if (e.target === $("cart")) { const
 $("copy").onclick = async () => {
   const items = cart.map((c) => SONGS.find((s) => s.id === c));
   const text = "สั่งซื้อเพลง MD\n" + items.map((s) => `- ${s.title} (${s.artist}) ${cost(s)}`).join("\n") + "\nรวม " + sumText(items);
-  try { await navigator.clipboard.writeText(text); $("cartMsg").textContent = "คัดลอกแล้ว" + (SHOP.contactUrl ? " ส่งให้ร้านได้เลย" : " แต่ร้านยังไม่เปิดรับออเดอร์"); } catch { $("cartMsg").textContent = "คัดลอกไม่ได้ เบราว์เซอร์ไม่อนุญาต"; }
+  try { await navigator.clipboard.writeText(text); $("cartMsg").textContent = "คัดลอกแล้ว" + (SHOP.contactUrl ? " วางในแชต LINE ของร้านได้เลย" : " แต่ร้านยังไม่เปิดรับออเดอร์"); } catch { $("cartMsg").textContent = "คัดลอกไม่ได้ เบราว์เซอร์ไม่อนุญาต"; }
 };
-if (SHOP.contactUrl) { $("contact").hidden = false; $("contact").href = SHOP.contactUrl; $("contact").textContent = "ส่งให้ร้านทาง " + SHOP.contactName; }
+if (SHOP.contactUrl) { $("contact").hidden = false; $("contact").href = SHOP.contactUrl; $("contact").textContent = "เปิดแชต " + SHOP.contactName; $("ask").hidden = false; $("ask").href = SHOP.contactUrl; $("ask").textContent = SHOP.contactName; }
 
 /* ---------- ในไฟล์มีอะไร (หน่วยเป็น % ของเพลง) ---------- */
 const jag = (i) => Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1);
