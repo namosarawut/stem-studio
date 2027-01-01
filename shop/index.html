@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism MD ร้านเพลงแยกแทร็ก</title>
+<meta name="description" content="เพลง MD แยกแทร็กสำหรับเล่นสด มีคลิกและคิวนับ ลองปิดเปิดทีละแทร็กก่อนซื้อได้">
+<meta name="theme-color" content="#35102a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Chonburi&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <a class="logo" href="#top"><img src="icon.svg" alt="" width="34" height="34">Prism MD</a>
+  <nav><a href="#songs">เพลง</a><a href="#files">ในไฟล์มีอะไร</a><a href="#buy">วิธีซื้อ</a></nav>
+  <button id="openCart" class="cart">ตะกร้า <b id="count">0</b></button>
+</header>
+<main id="top">
+  <section class="band hero">
+    <div class="say">
+      <h1>ดาต้าเล่นสด<br>แกะมาให้เป็นกลีบ</h1>
+      <p>เพลง MD แยกแทร็กพร้อมคลิกและคิวนับ วงมีใครเล่นอะไรอยู่แล้วก็<span class="nb">ปิดแทร็กนั้น</span> ที่เหลือให้ไฟล์เล่นแทน</p>
+      <form id="find" role="search"><input id="hq" type="search" placeholder="หาเพลงอะไรอยู่" aria-label="หาเพลง" autocomplete="off"><button class="btn">ค้นหา</button></form>
+      <div class="acts"><a class="btn line" href="#songs">ดูเพลงทั้งหมด</a><button class="btn line" id="heroPlay">ลองแกะแทร็ก</button></div>
+      <p class="now" id="now" aria-live="polite"></p>
+    </div>
+    <div class="fruit">
+      <svg id="fruit" viewBox="-330 -350 660 680" role="group" aria-label="แตะกลีบเพื่อปิดหรือเปิดแทร็ก"></svg>
+      <p>แตะกลีบเพื่อปิดหรือเปิดแทร็ก</p>
+    </div>
+  </section>
+
+  <section class="band songs" id="songs">
+    <div class="head"><h2>เพลงในร้าน</h2><input id="q" type="search" placeholder="พิมพ์ชื่อเพลง ศิลปิน หรือ BPM" autocomplete="off" aria-label="ค้นหาเพลง"></div>
+    <div class="tags" id="tags" role="group" aria-label="แนวเพลง"></div>
+    <p class="note" id="found" role="status"></p>
+    <ul id="list"></ul>
+  </section>
+
+  <section class="band files" id="files">
+    <div class="head"><h2>ซื้อหนึ่งเพลง ได้ครบทุกแทร็ก</h2><p>ทุกไฟล์ยาวเท่ากันและเริ่มที่จุดเดียวกัน ลากลงโปรแกรมแล้วตรงทันที แผนภาพนี้เป็นตัวอย่างการวางแทร็ก</p></div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section class="band buy" id="buy">
+    <h2>วิธีซื้อ</h2>
+    <ol>
+      <li><h3>หาเพลง</h3><p>พิมพ์ชื่อเพลงหรือศิลปินในช่องค้นหา พิมพ์ไม่ครบก็เจอ</p></li>
+      <li><h3>ใส่ตะกร้า</h3><p>เลือกกี่เพลงก็ได้ ระบบรวมราคาและสรุปรายการให้</p></li>
+      <li><h3>ส่งรายการให้ร้าน</h3><p>คัดลอกสรุปแล้วส่งให้ร้านเพื่อนัดชำระเงินและรับไฟล์</p></li>
+    </ol>
+  </section>
+</main>
+<footer class="band"><span class="logo">Prism MD</span><p>แยกแทร็ก ใส่คลิก และวางคิวด้วย <a href="https://namosarawut.github.io/stem-studio/manual/">Prism</a></p><a href="#top">กลับขึ้นบน</a></footer>
+
+<dialog id="cart" aria-labelledby="cartT">
+  <div class="dh"><h2 id="cartT">ตะกร้า</h2><button id="closeCart" class="x" aria-label="ปิดตะกร้า">ปิด</button></div>
+  <ul id="items"></ul>
+  <div id="sum"><p class="total"><span>รวม</span><b id="total"></b></p>
+  <button class="btn" id="copy">คัดลอกรายการสั่งซื้อ</button>
+  <a class="btn line" id="contact" hidden></a>
+  <p id="cartMsg" role="status"></p></div>
+</dialog>
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
