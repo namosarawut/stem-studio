@@ -16,5 +16,5 @@ const SONGS = [
   { id: "if-you-really-love-me", title: "ถ้าเธอรักฉันจริง", artist: "Three Man Down", bpm: 85, len: "4:28",
     tracks: ["เสียงร้องตอนต้น", "ร้องนำ", "คอรัส", "กลอง", "เบส", "กีตาร์", "เปียโน", "ดนตรีอื่นๆ", "คลิก", "คิวนับ"],
     extra: "WAV 24-bit แยกไฟล์ และ tempo.mid",
-    price: 150, words: "ทรีแมนดาวน์ ทรีแมน tmd" },
+    price: 150, wave: "000333244323423324343320056545554584456136heeafbfishefdglxtosrrtrqqsotprprro8adgb9hefaibgceeowuosprrrosrrrqrotvvqrtwusryqquqvttwusnonooqrnrornnqroohdfgienosorpptworqoqprqsovpspqvvutrvvurzsrtqtsustnd20", words: "ทรีแมนดาวน์ ทรีแมน tmd" },
 ];
