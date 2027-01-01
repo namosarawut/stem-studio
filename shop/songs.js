@@ -13,4 +13,8 @@ const SONGS = [
     tracks: ["ร้อง", "เสียงฮัม + ฮุกสุดท้าย", "กลอง", "เบส", "กีตาร์", "เปียโน", "ดนตรีอื่นๆ", "คลิก", "คิวนับ"],
     extra: "WAV 24-bit แยกไฟล์ และ tempo.mid",
     price: 150, wave: "2489988ba9988b9ouprnvmmrnnprtpuqrtqnmsorstgjkgigghhgijhjvxuuyssluorvrtvsrtvsotosqztpqoppqfjnjnqmrovnqtnjppoprssupoovgornoquomllkjkkgjiijjswuvqwtrtqtsxtwyvvxutluosvipvtqsvursqsqyuuwstuuoqupsvtp73000000", words: "get high ปัน เดอะทอยส์ ทอย" },
+  { id: "if-you-really-love-me", title: "ถ้าเธอรักฉันจริง", artist: "Three Man Down", bpm: 85, len: "4:28",
+    tracks: ["เสียงร้องตอนต้น", "ร้องนำ", "คอรัส", "กลอง", "เบส", "กีตาร์", "เปียโน", "ดนตรีอื่นๆ", "คลิก", "คิวนับ"],
+    extra: "WAV 24-bit แยกไฟล์ และ tempo.mid",
+    price: 150, words: "ทรีแมนดาวน์ ทรีแมน tmd" },
 ];
