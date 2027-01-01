@@ -2,42 +2,20 @@
 const $ = (id) => document.getElementById(id);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const baht = (n) => n.toLocaleString("th-TH") + " บาท";
-// w = ความกว้างกลีบ (กลีบมังคุดจริงใหญ่ไม่เท่ากัน)
 const STEMS = [
-  { id: "vocals", name: "ร้อง", w: 56 }, { id: "drums", name: "กลอง", w: 47 }, { id: "bass", name: "เบส", w: 41 }, { id: "guitar", name: "กีตาร์", w: 52 },
-  { id: "piano", name: "เปียโน", w: 46 }, { id: "other", name: "อื่นๆ", w: 42 }, { id: "click", name: "คลิก", w: 38 }, { id: "cue", name: "คิวนับ", w: 38 },
+  { id: "vocals", name: "ร้อง", v: 86 }, { id: "drums", name: "กลอง", v: 74 }, { id: "bass", name: "เบส", v: 80 }, { id: "guitar", name: "กีตาร์", v: 62 },
+  { id: "piano", name: "เปียโน", v: 68 }, { id: "other", name: "อื่นๆ", v: 50 }, { id: "click", name: "คลิก", v: 58 }, { id: "cue", name: "คิวนับ", v: 70 },
 ];
 const on = Object.fromEntries(STEMS.map((s) => [s.id, s.id !== "click" && s.id !== "cue"]));
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-/* ---------- มังคุด ---------- */
-const rad = (d) => (d - 90) * Math.PI / 180;
-const pt = (r, d) => (r * Math.cos(rad(d))).toFixed(1) + " " + (r * Math.sin(rad(d))).toFixed(1);
-const blob = (r, wob, n) => { let p = ""; for (let i = 0; i <= 72; i++) { const d = i * 5; p += (i ? "L" : "M") + pt(r + wob * Math.sin(d * n * Math.PI / 180 + 1), d); } return p + "Z"; };
-let at = -28, segs = "";
-for (const s of STEMS) {
-  const a = at + 7.5, b = at + s.w - 7.5, m = at + s.w / 2, out = 188 + (s.w - 45) * .7; at += s.w;
-  const d = `M${pt(92, m)}L${pt(out - 16, a)}Q${pt(out + 14, m)} ${pt(out - 16, b)}Z`;
-  const [lx, ly] = pt(out - 36, m).split(" ").map(Number);
-  segs += `<g class="seg" id="s-${s.id}" role="button" tabindex="0" aria-label="${s.name}"><path class="hole" d="${d}" stroke-width="30" stroke-linejoin="round"/>
-  <g class="body"><path d="${d}" fill="#e3b3b4" stroke="#e3b3b4" stroke-width="30" stroke-linejoin="round" transform="translate(5 8)"/><path class="f" d="${d}" fill="#fff8f2" stroke="#fff8f2" stroke-width="28" stroke-linejoin="round"/>
-  <path d="M${pt(106, m - 3)}Q${pt(135, m - 7)} ${pt(out - 62, m - 5)}M${pt(106, m + 3)}Q${pt(135, m + 7)} ${pt(out - 62, m + 5)}" fill="none" stroke="#ecd0cb" stroke-width="3" stroke-linecap="round"/></g>
-  <text x="${lx}" y="${ly + 7}">${s.name}</text></g>`;
-}
-$("fruit").innerHTML = `<defs><radialGradient id="rg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#8a2a5a"/><stop offset=".55" stop-color="#641a42"/><stop offset="1" stop-color="#43102f"/></radialGradient>
-<radialGradient id="pg"><stop offset=".72" stop-color="#d3728c"/><stop offset="1" stop-color="#a83860"/></radialGradient></defs>
-<ellipse cx="26" cy="300" rx="250" ry="26" fill="#220819"/>
-<path d="M-14-262Q-22-320 6-346L34-338Q20-306 24-262Z" fill="#7d6a35"/>
-<g fill="#93a44b"><path d="M-10-250Q-150-330-176-236Q-120-176-10-226Z"/><path d="M14-250Q150-336 184-232Q120-176 14-226Z"/></g>
-<path d="M-60-250Q0-318 72-250Q40-200 0-206Q-40-200-60-250Z" fill="#b9c767"/>
-<path d="${blob(292, 4, 3)}" fill="url(#rg)"/><path d="M-246-96Q-206-216-96-254" fill="none" stroke="#c26a94" stroke-width="12" stroke-linecap="round" opacity=".55"/>
-<path d="${blob(238, 3, 5)}" fill="url(#pg)"/>${segs}
-<g id="core" role="button" tabindex="0" aria-label="เล่นหรือหยุด"><circle r="50" fill="#35102a"/><path id="ico" fill="#fff8f2"/></g>`;
+/* ---------- มิกเซอร์ ---------- */
+$("strips").innerHTML = STEMS.map((s) => `<div class="ch ${s.id === "click" || s.id === "cue" ? "g" : ""}" id="s-${s.id}"><div class="run"><input type="range" id="v-${s.id}" min="0" max="100" value="${s.v}" aria-label="ความดัง${s.name}"><span class="led"><i></i></span></div><button id="m-${s.id}">${s.name}</button></div>`).join("");
+const gain = (s) => on[s.id] ? (s.v / 75) ** 2 : 0;
 
 const PLAY = "M-13-20L21 0L-13 20Z", STOP = "M-16-17h11v34h-11zM5-17h11v34h-11z";
-const press = (el, fn) => { el.addEventListener("click", fn); el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }); };
 function paintStems() {
-  for (const s of STEMS) { const g = $("s-" + s.id); g.classList.toggle("off", !on[s.id]); g.setAttribute("aria-pressed", on[s.id]); if (bus[s.id]) bus[s.id].gain.setTargetAtTime(on[s.id] ? 1 : 0, ctx.currentTime, .015); }
+  for (const s of STEMS) { $("s-" + s.id).classList.toggle("off", !on[s.id]); $("m-" + s.id).setAttribute("aria-pressed", on[s.id]); if (bus[s.id]) bus[s.id].gain.setTargetAtTime(gain(s), ctx.currentTime, .015); }
 }
 
 /* ---------- เสียงตัวอย่าง สร้างสดในเบราว์เซอร์ ---------- */
@@ -47,7 +25,7 @@ const hz = (m) => 440 * 2 ** ((m - 69) / 12);
 function setup() {
   ctx = new (window.AudioContext || window.webkitAudioContext)();
   const comp = ctx.createDynamicsCompressor(); master = ctx.createGain(); master.gain.value = .7; master.connect(comp).connect(ctx.destination);
-  for (const s of STEMS) { bus[s.id] = ctx.createGain(); bus[s.id].gain.value = on[s.id] ? 1 : 0; bus[s.id].connect(master); }
+  for (const s of STEMS) { bus[s.id] = ctx.createGain(); bus[s.id].gain.value = gain(s); bus[s.id].connect(master); }
   noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 }
 function tone(to, m, t, len, vol, type, cut, atk = .005) {
@@ -77,7 +55,7 @@ function beat(i, t) {
   }
   if (!calm) setTimeout(() => playing && hit.forEach(bump), Math.max(0, (t - ctx.currentTime) * 1000));
 }
-const bump = (id) => { if (on[id]) $("s-" + id).animate([{ transform: "scale(1.045)" }, { transform: "scale(1)" }], { duration: 240, easing: "ease-out" }); };
+const bump = (id) => { const s = STEMS.find((x) => x.id === id); if (on[id]) $("s-" + id).querySelector("i").animate([{ transform: `scaleY(${s.v / 100})` }, { transform: "scaleY(0)" }], { duration: 420, easing: "ease-out" }); };
 function tick() { if (next < ctx.currentTime) next = ctx.currentTime + .03; while (next < ctx.currentTime + .12) { beat(step++, next); next += 15 / song.bpm; } }
 function play(s) {
   if (!ctx) setup(); ctx.resume(); clearInterval(timer);
@@ -93,19 +71,20 @@ const norm = (t) => t.toLowerCase().replace(/[\s,.'-]+/g, "");
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const cost = (s) => s.price == null ? "รอตั้งราคา" : s.price.toLocaleString("th-TH") + "฿";
 const sumText = (a) => { const n = a.filter((s) => s.price == null).length, t = a.reduce((x, s) => x + (s.price ?? 0), 0); return n === a.length ? "รอร้านแจ้งราคา" : baht(t) + (n ? ` (ยังไม่รวม ${n} เพลงที่รอราคา)` : ""); };
+const wave = (a, cls = "", st = "") => `<svg class="${cls}" style="${st}" viewBox="0 0 ${a.length * 4} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${a.map((v, i) => { const h = Math.max(2, v * 48); return `M${i * 4 + 2} ${(50 - h).toFixed(1)}V${(50 + h).toFixed(1)}`; }).join("")}"/></svg>`;
 function list() {
   const words = $("q").value.trim().split(/\s+/).map(norm).filter(Boolean);
   const rows = SONGS.filter((s) => { const hay = norm([s.title, s.artist, s.style, s.key, s.bpm, s.words].filter(Boolean).join(" ")); return (style === "ทั้งหมด" || s.style === style) && words.every((w) => hay.includes(w)); });
   $("found").textContent = words.length || style !== "ทั้งหมด" ? `เจอ ${rows.length} จาก ${SONGS.length} เพลง` : `ตอนนี้มี ${SONGS.length} เพลง`;
   $("list").innerHTML = rows.map((s) => { const c = cart.includes(s.id), info = [s.bpm + " BPM", s.key && "คีย์ " + s.key, s.len + " นาที", s.tracks + " แทร็ก"].filter(Boolean); return `<li><img src="icon.svg" alt="" width="76" height="76">
   <div class="t"><h3>${esc(s.title)}</h3><p>${esc(s.artist)}</p></div><p class="m">${info.map((x) => `<span>${esc(x)}</span>`).join("")}</p><span class="price">${cost(s)}</span>
-  <button class="add ${c ? "in" : ""}" data-add="${s.id}" aria-pressed="${c}">${c ? "อยู่ในตะกร้า" : "ใส่ตะกร้า"}</button>${s.preview ? `<audio controls preload="none" src="${esc(s.preview)}"></audio>` : ""}</li>`; }).join("") || '<li class="none">ไม่เจอเพลงนี้ในร้าน ลองพิมพ์แค่บางคำของชื่อเพลง</li>';
+  <button class="add ${c ? "in" : ""}" data-add="${s.id}" aria-pressed="${c}">${c ? "อยู่ในตะกร้า" : "ใส่ตะกร้า"}</button>${s.wave ? wave([...s.wave].map((c) => parseInt(c, 36) / 35), "wv") : ""}${s.preview ? `<audio controls preload="none" src="${esc(s.preview)}"></audio>` : ""}</li>`; }).join("") || '<li class="none">ไม่เจอเพลงนี้ในร้าน ลองพิมพ์แค่บางคำของชื่อเพลง</li>';
 }
 function paint() {
   const id = document.activeElement?.dataset, sel = id?.add ? `[data-add="${id.add}"]` : "";
   list(); if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
-  $("ico").setAttribute("d", playing ? STOP : PLAY); $("heroPlay").textContent = playing ? "หยุด" : "ลองแกะแทร็ก";
-  $("now").textContent = playing ? "เสียงนี้เป็นลูปสาธิต ไม่ใช่เพลงในร้าน ลองแตะกลีบดู" : "";
+  $("ico").setAttribute("d", playing ? STOP : PLAY); $("heroPlay").textContent = playing ? "หยุด" : "ลองปิดเปิดแทร็ก";
+  $("now").textContent = playing ? "เสียงนี้เป็นลูปสาธิต ไม่ใช่เพลงในร้าน ลองเลื่อนเฟดเดอร์ดู" : "";
   $("count").textContent = cart.length; $("openCart").setAttribute("aria-label", `เปิดตะกร้า มี ${cart.length} เพลง`);
   const items = cart.map((c) => SONGS.find((s) => s.id === c));
   $("items").innerHTML = items.map((s) => `<li><span>${s.title}</span><b>${cost(s)}</b><button class="rm" data-rm="${s.id}" aria-label="เอา ${s.title} ออก">เอาออก</button></li>`).join("") || "<li>ยังไม่มีเพลงในตะกร้า</li>";
@@ -119,8 +98,8 @@ $("q").addEventListener("input", list);
 $("find").addEventListener("submit", (e) => { e.preventDefault(); $("q").value = $("hq").value; style = "ทั้งหมด"; tags(); list(); $("hq").blur(); $("songs").scrollIntoView(); });
 function tags() { const all = [...new Set(SONGS.map((s) => s.style).filter(Boolean))]; $("tags").hidden = all.length < 2; $("tags").innerHTML = ["ทั้งหมด", ...all].map((t) => `<button aria-pressed="${t === style}">${t}</button>`).join(""); }
 $("tags").addEventListener("click", (e) => { if (e.target.tagName !== "BUTTON") return; style = e.target.textContent; tags(); list(); [...$("tags").children].find((b) => b.textContent === style).focus(); });
-for (const s of STEMS) press($("s-" + s.id), () => { on[s.id] = !on[s.id]; paintStems(); });
-press($("core"), () => toggle(song)); $("heroPlay").onclick = () => toggle(song);
+for (const s of STEMS) { $("m-" + s.id).onclick = () => { on[s.id] = !on[s.id]; paintStems(); }; $("v-" + s.id).oninput = (e) => { s.v = +e.target.value; paintStems(); }; }
+$("core").onclick = () => toggle(song); $("heroPlay").onclick = () => toggle(song);
 $("openCart").onclick = () => $("cart").showModal(); $("closeCart").onclick = () => $("cart").close();
 $("cart").addEventListener("click", (e) => { if (e.target === $("cart")) { const r = $("cart").getBoundingClientRect(); if (e.clientX < r.left) $("cart").close(); } });
 $("copy").onclick = async () => {
@@ -131,7 +110,9 @@ $("copy").onclick = async () => {
 if (SHOP.contactUrl) { $("contact").hidden = false; $("contact").href = SHOP.contactUrl; $("contact").textContent = "ส่งให้ร้านทาง " + SHOP.contactName; }
 
 /* ---------- ในไฟล์มีอะไร (หน่วยเป็น % ของเพลง) ---------- */
+const jag = (i) => Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1);
+const SHAPE = { "ร้อง": (i) => (.35 + .6 * jag(i)) * (.35 + .65 * Math.abs(Math.sin(i * .33))), "กลอง": (i) => i % 4 === 0 ? .95 : i % 4 === 2 ? .6 : .18 + .15 * jag(i), "เบส": (i) => .5 + .22 * jag(i), "กีตาร์": (i) => .3 + .35 * jag(i), "เปียโน": (i) => .8 - (i % 6) * .11, "คอรัส": (i) => .3 + .3 * Math.abs(Math.sin(i * .2)) + .2 * jag(i), "เสียงอื่นๆ": (i) => .35 + .12 * Math.sin(i * .25) + .08 * jag(i), "คลิก": (i) => i % 4 ? .03 : .55, "คิวนับ": (i) => i % 2 ? .25 : .85 };
 const TL = [["ร้อง", [[18, 20], [42, 16], [66, 24]]], ["กลอง", [[10, 50], [64, 32]]], ["เบส", [[10, 50], [64, 32]]], ["กีตาร์", [[6, 32], [42, 54]]], ["เปียโน", [[6, 12], [42, 16], [60, 36]]], ["คอรัส", [[10, 6], [42, 16], [66, 30]]], ["เสียงอื่นๆ", [[42, 16], [66, 30]]], ["คลิก", [[0, 98]], 1], ["คิวนับ", [[2, 4], [14, 4], [38, 4], [62, 4]], 1]];
-$("tl").innerHTML = `<div class="tr ruler"><span></span><div><span style="left:0">นับเข้า</span><span style="left:18%">ท่อนแรก</span><span style="left:42%">ฮุก</span><span style="left:66%">ฮุกสุดท้าย</span></div></div>` + TL.map(([n, b, g]) => `<div class="tr ${g ? "g" : ""}"><span>${n}</span><div>${b.map(([l, w]) => `<i style="left:${l}%;width:${w}%"></i>`).join("")}</div></div>`).join("");
+$("tl").innerHTML = `<div class="tr ruler"><span></span><div><span style="left:0">นับเข้า</span><span style="left:18%">ท่อนแรก</span><span style="left:42%">ฮุก</span><span style="left:66%">ฮุกสุดท้าย</span></div></div>` + TL.map(([n, b, g]) => `<div class="tr ${g ? "g" : ""}"><span>${n}</span><div>${b.map(([l, w]) => wave(Array.from({ length: Math.round(w * 2.2) }, (_, i) => SHAPE[n]?.(i + l) ?? .5), "", `left:${l}%;width:${w}%`)).join("")}</div></div>`).join("");
 tags(); paintStems(); paint();
 }

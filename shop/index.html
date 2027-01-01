@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prism MD ร้านเพลงแยกแทร็ก</title>
 <meta name="description" content="เพลง MD แยกแทร็กสำหรับเล่นสด มีคลิกและคิวนับ ลองปิดเปิดทีละแทร็กก่อนซื้อได้">
-<meta name="theme-color" content="#35102a">
+<meta name="theme-color" content="#220b33">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Chonburi&display=swap">
@@ -20,15 +20,15 @@
 <main id="top">
   <section class="band hero">
     <div class="say">
-      <h1>ดาต้าเล่นสด<br>แกะมาให้เป็นกลีบ</h1>
+      <h1>ดาต้าเล่นสด<br>แยกมาให้ครบแทร็ก</h1>
       <p>เพลง MD แยกแทร็กพร้อมคลิกและคิวนับ วงมีใครเล่นอะไรอยู่แล้วก็<span class="nb">ปิดแทร็กนั้น</span> ที่เหลือให้ไฟล์เล่นแทน</p>
       <form id="find" role="search"><input id="hq" type="search" placeholder="หาเพลงอะไรอยู่" aria-label="หาเพลง" autocomplete="off"><button class="btn">ค้นหา</button></form>
-      <div class="acts"><a class="btn line" href="#songs">ดูเพลงทั้งหมด</a><button class="btn line" id="heroPlay">ลองแกะแทร็ก</button></div>
+      <div class="acts"><a class="btn line" href="#songs">ดูเพลงทั้งหมด</a><button class="btn line" id="heroPlay">ลองปิดเปิดแทร็ก</button></div>
       <p class="now" id="now" aria-live="polite"></p>
     </div>
-    <div class="fruit">
-      <svg id="fruit" viewBox="-330 -350 660 680" role="group" aria-label="แตะกลีบเพื่อปิดหรือเปิดแทร็ก"></svg>
-      <p>แตะกลีบเพื่อปิดหรือเปิดแทร็ก</p>
+    <div class="desk">
+      <div class="dt"><button id="core" aria-label="เล่นหรือหยุด"><svg viewBox="-24 -24 48 48"><path id="ico"/></svg></button><p>ลูปสาธิต<br><span>เลื่อนปรับเสียง กดชื่อเพื่อปิดแทร็ก</span></p></div>
+      <div id="strips" role="group" aria-label="มิกเซอร์"></div>
     </div>
   </section>
 
@@ -54,6 +54,8 @@
   </section>
 </main>
 <footer class="band"><span class="logo">Prism MD</span><p>แยกแทร็ก ใส่คลิก และวางคิวด้วย <a href="https://namosarawut.github.io/stem-studio/manual/">Prism</a></p><a href="#top">กลับขึ้นบน</a></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="wg" gradientUnits="userSpaceOnUse" x2="800"><stop stop-color="#4d1a66"/><stop offset=".55" stop-color="#9a3f9e"/><stop offset="1" stop-color="#d07cc4"/></linearGradient></svg>
 
 <dialog id="cart" aria-labelledby="cartT">
   <div class="dh"><h2 id="cartT">ตะกร้า</h2><button id="closeCart" class="x" aria-label="ปิดตะกร้า">ปิด</button></div>
