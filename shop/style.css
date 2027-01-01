@@ -58,6 +58,7 @@ nav{display:flex;gap:26px;margin-left:auto}nav a{text-decoration:none;padding:10
 
 .files{background:linear-gradient(175deg in oklch,#8a3a96,#5f2580 45%,#3a1254)}
 .tl{margin-top:40px;display:grid;gap:6px}
+.tr>span{line-height:1.3}
 .tr{display:grid;grid-template-columns:9em minmax(0,1fr);align-items:center;gap:14px}
 .tr div{position:relative;height:44px;background:#1d082cb3;border-radius:4px}
 .tr svg{position:absolute;top:0;height:100%;stroke:var(--flesh);background:#ffffff1c;border-radius:5px}.tr.g svg{stroke:var(--leaf)}
