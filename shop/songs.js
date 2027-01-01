@@ -5,8 +5,12 @@ const SHOP = {
 };
 // price: ใส่ตัวเลขบาท หรือ null ถ้ายังไม่ตั้งราคา
 // style, key, preview (ไฟล์เสียงตัวอย่าง) ไม่ใส่ก็ได้
+// tracks: แทร็กที่ลูกค้าได้ extra: ไฟล์อื่นที่แถม note: เรื่องที่ลูกค้าควรรู้ก่อนซื้อ
 // wave: รูปคลื่นของเพลง ตัวละหนึ่งแท่ง ไล่จากเบา 0-9 ไปดัง a-z ไม่ใส่ก็ได้
 // words: คำค้นเพิ่ม เช่นชื่ออังกฤษหรือคำที่คนชอบพิมพ์ผิด
 const SONGS = [
-  { id: "green-yellow-red", title: "เขียว เหลือง แดง", artist: "PUN, THE TOYS", bpm: 138, len: "3:25", tracks: 9, price: 150, wave: "2489988ba9988b9ouprnvmmrnnprtpuqrtqnmsorstgjkgigghhgijhjvxuuyssluorvrtvsrtvsotosqztpqoppqfjnjnqmrovnqtnjppoprssupoovgornoquomllkjkkgjiijjswuvqwtrtqtsxtwyvvxutluosvipvtqsvursqsqyuuwstuuoqupsvtp73000000", words: "get high ปัน เดอะทอยส์ ทอย" },
+  { id: "green-yellow-red", title: "เขียว เหลือง แดง", artist: "PUN, THE TOYS", bpm: 138, len: "3:25", 
+    tracks: ["ร้อง", "คอรัส", "กลอง", "เบส", "กีตาร์*", "เปียโน*", "ดนตรีอื่นๆ", "คลิก", "คิวนับ"],
+    extra: "WAV 24-bit แยกไฟล์ และ tempo.mid", note: "* เพลงนี้กีตาร์กับเปียโนแทบไม่มีเสียงในแทร็กที่แยกออกมา",
+    price: 150, wave: "2489988ba9988b9ouprnvmmrnnprtpuqrtqnmsorstgjkgigghhgijhjvxuuyssluorvrtvsrtvsotosqztpqoppqfjnjnqmrovnqtnjppoprssupoovgornoquomllkjkkgjiijjswuvqwtrtqtsxtwyvvxutluosvipvtqsvursqsqyuuwstuuoqupsvtp73000000", words: "get high ปัน เดอะทอยส์ ทอย" },
 ];

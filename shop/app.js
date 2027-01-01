@@ -76,9 +76,9 @@ function list() {
   const words = $("q").value.trim().split(/\s+/).map(norm).filter(Boolean);
   const rows = SONGS.filter((s) => { const hay = norm([s.title, s.artist, s.style, s.key, s.bpm, s.words].filter(Boolean).join(" ")); return (style === "ทั้งหมด" || s.style === style) && words.every((w) => hay.includes(w)); });
   $("found").textContent = words.length || style !== "ทั้งหมด" ? `เจอ ${rows.length} จาก ${SONGS.length} เพลง` : `ตอนนี้มี ${SONGS.length} เพลง`;
-  $("list").innerHTML = rows.map((s) => { const c = cart.includes(s.id), info = [s.bpm + " BPM", s.key && "คีย์ " + s.key, s.len + " นาที", s.tracks + " แทร็ก"].filter(Boolean); return `<li><img src="icon.svg" alt="" width="76" height="76">
+  $("list").innerHTML = rows.map((s) => { const c = cart.includes(s.id), info = [s.bpm + " BPM", s.key && "คีย์ " + s.key, s.len + " นาที", s.tracks.length + " แทร็ก"].filter(Boolean); return `<li><img src="icon.svg" alt="" width="76" height="76">
   <div class="t"><h3>${esc(s.title)}</h3><p>${esc(s.artist)}</p></div><p class="m">${info.map((x) => `<span>${esc(x)}</span>`).join("")}</p><span class="price">${cost(s)}</span>
-  <button class="add ${c ? "in" : ""}" data-add="${s.id}" aria-pressed="${c}">${c ? "อยู่ในตะกร้า" : "ใส่ตะกร้า"}</button>${s.wave ? wave([...s.wave].map((c) => parseInt(c, 36) / 35), "wv") : ""}${s.preview ? `<audio controls preload="none" src="${esc(s.preview)}"></audio>` : ""}</li>`; }).join("") || '<li class="none">ไม่เจอเพลงนี้ในร้าน ลองพิมพ์แค่บางคำของชื่อเพลง</li>';
+  <button class="add ${c ? "in" : ""}" data-add="${s.id}" aria-pressed="${c}">${c ? "อยู่ในตะกร้า" : "ใส่ตะกร้า"}</button>${s.wave ? wave([...s.wave].map((c) => parseInt(c, 36) / 35), "wv") : ""}<div class="inc"><b>ในชุดมี</b><ul>${s.tracks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p>${[s.extra, s.note].filter(Boolean).map(esc).join("<br>")}</p></div>${s.preview ? `<audio controls preload="none" src="${esc(s.preview)}"></audio>` : ""}</li>`; }).join("") || '<li class="none">ไม่เจอเพลงนี้ในร้าน ลองพิมพ์แค่บางคำของชื่อเพลง</li>';
 }
 function paint() {
   const id = document.activeElement?.dataset, sel = id?.add ? `[data-add="${id.add}"]` : "";
