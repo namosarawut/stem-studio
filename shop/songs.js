@@ -10,7 +10,7 @@ const SHOP = {
 // words: คำค้นเพิ่ม เช่นชื่ออังกฤษหรือคำที่คนชอบพิมพ์ผิด
 const SONGS = [
   { id: "green-yellow-red", title: "เขียว เหลือง แดง", artist: "PUN, THE TOYS", bpm: 138, len: "3:25", 
-    tracks: ["ร้อง", "คอรัส", "กลอง", "เบส", "กีตาร์*", "เปียโน*", "ดนตรีอื่นๆ", "คลิก", "คิวนับ"],
-    extra: "WAV 24-bit แยกไฟล์ และ tempo.mid", note: "* เพลงนี้กีตาร์กับเปียโนแทบไม่มีเสียงในแทร็กที่แยกออกมา",
+    tracks: ["ร้อง", "คอรัส", "กลอง", "เบส", "กีตาร์", "เปียโน", "ดนตรีอื่นๆ", "คลิก", "คิวนับ"],
+    extra: "WAV 24-bit แยกไฟล์ และ tempo.mid",
     price: 150, wave: "2489988ba9988b9ouprnvmmrnnprtpuqrtqnmsorstgjkgigghhgijhjvxuuyssluorvrtvsrtvsotosqztpqoppqfjnjnqmrovnqtnjppoprssupoovgornoquomllkjkkgjiijjswuvqwtrtqtsxtwyvvxutluosvipvtqsvursqsqyuuwstuuoqupsvtp73000000", words: "get high ปัน เดอะทอยส์ ทอย" },
 ];
