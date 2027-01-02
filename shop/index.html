@@ -33,10 +33,12 @@
   </section>
 
   <section class="band songs" id="songs">
-    <div class="head"><h2>เพลงในร้าน</h2><input id="q" type="search" placeholder="พิมพ์ชื่อเพลง ศิลปิน หรือ BPM" autocomplete="off" aria-label="ค้นหาเพลง"></div>
+    <div class="head"><h2>เพลงในร้าน</h2><p class="note" id="found" role="status"></p></div>
+    <div class="tools"><input id="q" type="search" placeholder="ชื่อเพลง ศิลปิน BPM" aria-label="ค้นหาเพลง" autocomplete="off">
+    <select id="sort" aria-label="เรียงเพลง"><option value="new">มาใหม่ก่อน</option><option value="title">ชื่อเพลง ก-ฮ</option><option value="artist">ศิลปิน</option><option value="bpm">ช้าไปเร็ว</option></select></div>
     <div class="tags" id="tags" role="group" aria-label="แนวเพลง"></div>
-    <p class="note" id="found" role="status"></p>
     <ul id="list"></ul>
+    <button class="btn line" id="moreBtn" hidden></button>
   </section>
 
   <section class="band files" id="files">
@@ -55,7 +57,7 @@
 </main>
 <footer class="band"><span class="logo">Prism MD</span><p>แยกแทร็ก ใส่คลิก และวางคิวด้วย <a href="https://namosarawut.github.io/stem-studio/manual/">Prism</a></p><a id="ask" target="_blank" rel="noopener" hidden></a><a href="#top">กลับขึ้นบน</a></footer>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="wg" gradientUnits="userSpaceOnUse" x2="800"><stop stop-color="#4d1a66"/><stop offset=".55" stop-color="#9a3f9e"/><stop offset="1" stop-color="#d07cc4"/></linearGradient></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="wg"><stop stop-color="#4d1a66"/><stop offset=".55" stop-color="#9a3f9e"/><stop offset="1" stop-color="#d07cc4"/></linearGradient></svg>
 
 <dialog id="cart" aria-labelledby="cartT">
   <div class="dh"><h2 id="cartT">ตะกร้า</h2><button id="closeCart" class="x" aria-label="ปิดตะกร้า">ปิด</button></div>

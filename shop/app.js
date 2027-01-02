@@ -72,16 +72,24 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) +
 const cost = (s) => s.price == null ? "รอตั้งราคา" : s.price.toLocaleString("th-TH") + "฿";
 const sumText = (a) => { const n = a.filter((s) => s.price == null).length, t = a.reduce((x, s) => x + (s.price ?? 0), 0); return n === a.length ? "รอร้านแจ้งราคา" : baht(t) + (n ? ` (ยังไม่รวม ${n} เพลงที่รอราคา)` : ""); };
 const wave = (a, cls = "", st = "") => `<svg class="${cls}" style="${st}" viewBox="0 0 ${a.length * 4} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${a.map((v, i) => { const h = Math.max(2, v * 48); return `M${i * 4 + 2} ${(50 - h).toFixed(1)}V${(50 + h).toFixed(1)}`; }).join("")}"/></svg>`;
+const PAGE = 30;
+let limit = PAGE, openId = "";
+const SORTS = { new: (a, b) => SONGS.indexOf(b) - SONGS.indexOf(a), title: (a, b) => a.title.localeCompare(b.title, "th"), artist: (a, b) => a.artist.localeCompare(b.artist, "th") || a.title.localeCompare(b.title, "th"), bpm: (a, b) => parseFloat(a.bpm) - parseFloat(b.bpm) };
 function list() {
   const words = $("q").value.trim().split(/\s+/).map(norm).filter(Boolean);
-  const rows = SONGS.filter((s) => { const hay = norm([s.title, s.artist, s.style, s.key, s.bpm, s.words].filter(Boolean).join(" ")); return (style === "ทั้งหมด" || s.style === style) && words.every((w) => hay.includes(w)); });
-  $("found").textContent = words.length || style !== "ทั้งหมด" ? `เจอ ${rows.length} จาก ${SONGS.length} เพลง` : `ตอนนี้มี ${SONGS.length} เพลง`;
-  $("list").innerHTML = rows.map((s) => { const c = cart.includes(s.id), info = [s.bpm + " BPM", s.key && "คีย์ " + s.key, s.len + " นาที", s.tracks.length + " แทร็ก"].filter(Boolean); return `<li><img src="icon.svg" alt="" width="76" height="76">
-  <div class="t"><h3>${esc(s.title)}</h3><p>${esc(s.artist)}</p></div><p class="m">${info.map((x) => `<span>${esc(x)}</span>`).join("")}</p><span class="price">${cost(s)}</span>
-  <button class="add ${c ? "in" : ""}" data-add="${s.id}" aria-pressed="${c}">${c ? "อยู่ในตะกร้า" : "ใส่ตะกร้า"}</button>${s.wave ? wave([...s.wave].map((c) => parseInt(c, 36) / 35), "wv") : ""}<div class="inc"><b>ในชุดมี</b><ul>${s.tracks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p>${[s.extra, s.note].filter(Boolean).map(esc).join("<br>")}</p></div>${s.preview ? `<audio controls preload="none" src="${esc(s.preview)}"></audio>` : ""}</li>`; }).join("") || '<li class="none">ไม่เจอเพลงนี้ในร้าน ลองพิมพ์แค่บางคำของชื่อเพลง</li>';
+  const rows = SONGS.filter((s) => { const hay = norm([s.title, s.artist, s.style, s.key, s.bpm, s.words].filter(Boolean).join(" ")); return (style === "ทั้งหมด" || s.style === style) && words.every((w) => hay.includes(w)); }).sort(SORTS[$("sort").value]);
+  $("found").textContent = words.length || style !== "ทั้งหมด" ? `เจอ ${rows.length} จาก ${SONGS.length} เพลง` : `${SONGS.length} เพลง`;
+  $("list").innerHTML = rows.slice(0, limit).map((s) => {
+    const c = cart.includes(s.id), o = openId === s.id, w = [...(s.wave ?? "")].map((c) => parseInt(c, 36) / 35);
+    return `<li class="${o ? "open" : ""}"><div class="row"><button class="t" data-open="${s.id}" aria-expanded="${o}"><b>${esc(s.title)}</b><span>${esc(s.artist)}<i>${esc(s.bpm)} BPM</i></span></button>
+  ${w.length ? wave(w.filter((_, i) => i % 4 === 1), "mini") : "<span></span>"}<span class="m">${esc(s.bpm)} BPM</span><span class="m">${esc(s.len)}</span><span class="m">${s.tracks.length} แทร็ก</span><span class="price">${cost(s)}</span>
+  <button class="add ${c ? "in" : ""}" data-add="${s.id}" aria-pressed="${c}" aria-label="${c ? "เอาออกจากตะกร้า" : "ใส่ตะกร้า"} ${esc(s.title)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${c ? "M4 10.5l4 4 8-9" : "M10 4v12M4 10h12"}"/></svg><span>${c ? "ใส่แล้ว" : "ใส่ตะกร้า"}</span></button></div>
+  ${o ? `<div class="more">${w.length ? wave(w, "wv") : ""}<ul>${s.tracks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p>${[[s.key && "คีย์ " + s.key, "ยาว " + s.len + " นาที", s.tracks.length + " แทร็ก"].filter(Boolean).join(", "), s.extra, s.note].filter(Boolean).map(esc).join("<br>")}</p>${s.preview ? `<audio controls preload="none" src="${esc(s.preview)}"></audio>` : ""}</div>` : ""}</li>`;
+  }).join("") || '<li class="none">ไม่เจอเพลงนี้ในร้าน ลองพิมพ์แค่บางคำของชื่อเพลง</li>';
+  $("moreBtn").hidden = rows.length <= limit; $("moreBtn").textContent = `ดูเพิ่มอีก ${Math.min(PAGE, rows.length - limit)} เพลง`;
 }
 function paint() {
-  const id = document.activeElement?.dataset, sel = id?.add ? `[data-add="${id.add}"]` : "";
+  const id = document.activeElement?.dataset, sel = id?.add ? `[data-add="${id.add}"]` : id?.open ? `[data-open="${id.open}"]` : "";
   list(); if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
   $("ico").setAttribute("d", playing ? STOP : PLAY); $("heroPlay").textContent = playing ? "หยุด" : "ลองปิดเปิดแทร็ก";
   $("now").textContent = playing ? "เสียงนี้เป็นลูปสาธิต ไม่ใช่เพลงในร้าน ลองเลื่อนเฟดเดอร์ดู" : "";
@@ -92,12 +100,14 @@ function paint() {
   $("cartMsg").textContent = SHOP.contactUrl ? "คัดลอกรายการก่อน แล้ววางส่งในแชตของร้าน" : "ร้านยังไม่เปิดรับออเดอร์ ตอนนี้ลองใช้งานได้ก่อน";
 }
 const save = () => { store.set("md-cart", cart); paint(); };
-$("list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const id = b.dataset.add; cart = cart.includes(id) ? cart.filter((x) => x !== id) : [...cart, id]; save(); });
+$("list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.open) { openId = openId === b.dataset.open ? "" : b.dataset.open; paint(); return; } const id = b.dataset.add; cart = cart.includes(id) ? cart.filter((x) => x !== id) : [...cart, id]; save(); });
 $("items").addEventListener("click", (e) => { const id = e.target.dataset.rm; if (id) { cart = cart.filter((x) => x !== id); save(); } });
-$("q").addEventListener("input", list);
-$("find").addEventListener("submit", (e) => { e.preventDefault(); $("q").value = $("hq").value; style = "ทั้งหมด"; tags(); list(); $("hq").blur(); $("songs").scrollIntoView(); });
+const fresh = () => { limit = PAGE; list(); };
+$("q").addEventListener("input", fresh); $("sort").addEventListener("change", fresh);
+$("moreBtn").onclick = () => { const n = limit; limit += PAGE; list(); $("list").children[n]?.querySelector("button").focus(); };
+$("find").addEventListener("submit", (e) => { e.preventDefault(); $("q").value = $("hq").value; style = "ทั้งหมด"; tags(); fresh(); $("hq").blur(); $("songs").scrollIntoView(); });
 function tags() { const all = [...new Set(SONGS.map((s) => s.style).filter(Boolean))]; $("tags").hidden = all.length < 2; $("tags").innerHTML = ["ทั้งหมด", ...all].map((t) => `<button aria-pressed="${t === style}">${t}</button>`).join(""); }
-$("tags").addEventListener("click", (e) => { if (e.target.tagName !== "BUTTON") return; style = e.target.textContent; tags(); list(); [...$("tags").children].find((b) => b.textContent === style).focus(); });
+$("tags").addEventListener("click", (e) => { if (e.target.tagName !== "BUTTON") return; style = e.target.textContent; tags(); fresh(); [...$("tags").children].find((b) => b.textContent === style).focus(); });
 for (const s of STEMS) { $("m-" + s.id).onclick = () => { on[s.id] = !on[s.id]; paintStems(); }; $("v-" + s.id).oninput = (e) => { s.v = +e.target.value; paintStems(); }; }
 $("core").onclick = () => toggle(song); $("heroPlay").onclick = () => toggle(song);
 $("openCart").onclick = () => $("cart").showModal(); $("closeCart").onclick = () => $("cart").close();
