@@ -17,4 +17,8 @@ const SONGS = [
     tracks: ["เสียงร้องตอนต้น", "ร้องนำ", "คอรัส", "กลอง", "เบส", "กีตาร์", "เปียโน", "ดนตรีอื่นๆ", "คลิก", "คิวนับ"],
     extra: "WAV 24-bit แยกไฟล์ และ tempo.mid",
     price: 150, wave: "000333244323423324343320056545554584456136heeafbfishefdglxtosrrtrqqsotprprro8adgb9hefaibgceeowuosprrrosrrrqrotvvqrtwusryqquqvttwusnonooqrnrornnqroohdfgienosorpptworqoqprqsovpspqvvutrvvurzsrtqtsustnd20", words: "ทรีแมนดาวน์ ทรีแมน tmd" },
+  { id: "this-far", title: "ปลายความฝัน", artist: "Slapkiss", bpm: "66-68", len: "4:48",
+    tracks: ["ร้องนำ", "คอรัส", "กลอง", "เบส", "กีตาร์", "เปียโน", "ดนตรีอื่นๆ", "คลิก", "คิวนับ"],
+    extra: "WAV 24-bit แยกไฟล์ และ tempo.mid ที่ตามความเร็วซึ่งเปลี่ยนกลางเพลง",
+    price: 150, wave: "005a9b9a897898aaa8a9a6233434524333545543536cbcb8accdcfdfihjihhghimihjijhhfff4bnnnpqnnlnlbcbabaccbeeddegghgglokmmlmpkomvvkmnpsnrpsoafjkrmknprmrnwqnqpqppsstvsi76986789bpnnqvtprrwtstxzurrrpmc400332222000", words: "this far สแลปคิส สแลป" },
 ];
